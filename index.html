@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        #error-msg { color: red; font-size: 14px; margin-top: 10px; display: none; }
+        #welcome-page { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="container">
+        <h2>Login Karo</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkLogin()">Login</button>
+        <p id="error-msg">Incorrect Password!</p>
+    </div>
+
+    <div id="welcome-page" class="container">
+        <h2>Welcome!</h2>
+        <p>Aapne sahi password dala hai. Yeh dusra page hai.</p>
+        <button onclick="logout()" style="background-color: #dc3545;">Logout</button>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('error-msg');
+
+            // ID: Admin | Password: 1234 (Aap ise badal sakte hain)
+            if (user === "Admin" && pass === "1234") {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('welcome-page').style.display = 'block';
+                error.style.display = 'none';
+            } else {
+                error.style.display = 'block';
+                error.innerText = "Incorrect ID or Password!";
+            }
+        }
+
+        function logout() {
+            location.reload(); // Page refresh karke wapas login par le jayega
+        }
+    </script>
+
+</body>
+</html>
